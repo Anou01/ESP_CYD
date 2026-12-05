@@ -1,0 +1,27 @@
+{
+  "id": "own-server",
+  "name": "My own server / direct bank API",
+  "type": "http",
+  "fields": {
+    "key": { "label": "API key" },
+    "extra": { "label": "Server address, e.g. https://pay.example.com", "default": "https://pay.example.com" }
+  },
+  "create": {
+    "method": "POST",
+    "url": "{extra}/api/qr",
+    "headers": { "Authorization": "Bearer {key}", "Content-Type": "application/json" },
+    "body": "{\"amount\":{amount},\"currency\":\"{currency}\",\"ref\":\"{ref}\"}",
+    "qr": "qr",
+    "id": "id",
+    "error": "message"
+  },
+  "status": {
+    "method": "GET",
+    "url": "{extra}/api/qr/{id}",
+    "headers": { "Authorization": "Bearer {key}" },
+    "every": 3,
+    "paid": { "path": "status", "is": ["paid", "PAID", "PAYMENT_COMPLETED"] },
+    "expired": { "path": "status", "is": "expired" },
+    "failed": { "path": "status", "is": "failed" }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "shopName": "My Shop",
+  "currency": "LAK",
+  "quickAmounts": "10000,20000,50000",
+  "gateway": "phajay-sandbox",
+  "gatewayKey": "YOUR_PHAJAY_TEST_SECRET_KEY",
+  "gatewayExtra": "bcel",
+  "qrTemplate": "",
+  "accountName": "",
+  "wifiSsid": "YOUR_WIFI_NAME",
+  "wifiPass": "YOUR_WIFI_PASSWORD",
+  "adminPass": "1234",
+  "qrTimeoutSec": 180,
+  "allowManualConfirm": true,
+  "sound": true,
+  "voice": true,
+  "voicePack": "my",
+  "volume": 80
+}

@@ -1,0 +1,29 @@
+{
+  "id": "stripe-promptpay",
+  "name": "Stripe - PromptPay (THB)",
+  "type": "http",
+  "fields": {
+    "key": { "label": "Stripe secret key (sk_live_... or restricted rk_...)" },
+    "extra": { "label": "PromptPay email (billing email)" }
+  },
+  "create": {
+    "method": "POST",
+    "url": "https://api.stripe.com/v1/payment_intents",
+    "headers": {
+      "Authorization": "Bearer {key}",
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "amount={amount_minor}&currency=thb&confirm=true&payment_method_types[]=promptpay&payment_method_data[type]=promptpay&payment_method_data[billing_details][email]={extra}&metadata[ref]={ref}",
+    "qr": "next_action.promptpay_display_qr_code.data",
+    "id": "id",
+    "error": "error.message"
+  },
+  "status": {
+    "method": "GET",
+    "url": "https://api.stripe.com/v1/payment_intents/{id}",
+    "headers": { "Authorization": "Bearer {key}" },
+    "every": 3,
+    "paid": { "path": "status", "is": "succeeded" },
+    "failed": { "path": "status", "is": "canceled" }
+  }
+}
